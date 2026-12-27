@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/obsidian_base">
+
+    <!-- Real multi-tab WebView stack -->
+    <FrameLayout
+        android:id="@+id/webContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/obsidian_base" />
+
+    <!-- Transparent glassmorphism UI overlay with smart touch pass-through -->
+    <com.kioveer.axiomlite.PassThroughWebView
+        android:id="@+id/uiOverlayWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:overScrollMode="never" />
+
+    <!-- Full-screen HTML5 video container -->
+    <FrameLayout
+        android:id="@+id/fullscreenVideoContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone" />
+</FrameLayout>

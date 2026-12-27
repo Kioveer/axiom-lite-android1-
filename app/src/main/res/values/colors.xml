@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_base">#06080E</color>
+    <color name="obsidian_surface">#09090E</color>
+    <color name="obsidian_elevated">#111119</color>
+    <color name="accent_sapphire">#2D5DA8</color>
+    <color name="accent_indigo">#5B5CE6</color>
+    <color name="ic_launcher_background">#091224</color>
+</resources>

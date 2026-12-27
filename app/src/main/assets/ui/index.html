@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Axiom Lite UI</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root start-mode">
+    <!-- Start Page Overlay (opaque obsidian-to-accent gradient; hides when viewing real web page) -->
+    <div id="startPage" class="start-page">
+      <div class="axiom-hero">
+        <div class="axiom-logo-wrap">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 9L52 53H42.6L32 29.2L21.4 53H12L32 9Z" fill="#FFFFFF"/>
+            <path d="M23.5 41.5L32 22.5L40.5 41.5H34.2L32 36.2L29.8 41.5H23.5Z" fill="rgba(255,255,255,0.28)"/>
+          </svg>
+        </div>
+        <div class="start-clock" id="startClock">14:09</div>
+        <div class="start-date" id="startDate">воскресенье, 27 декабря</div>
+        <div class="brand-tag"><span class="brand-dot"></span> Axiom Lite · v1.0.0</div>
+      </div>
+
+      <div class="shortcuts-grid" id="shortcutsGrid"></div>
+
+      <div class="start-cards">
+        <div class="glass-card agent-banner" id="startAgentBtn">
+          <div>
+            <div class="agent-banner-title">✦ Агент Gemini готов</div>
+            <div class="agent-banner-sub">Открывай сайты, меняй темы и управляй вкладками</div>
+          </div>
+          <span class="pill-btn">Открыть</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-mini"><b id="statBlocked">0</b><span>заблокировано</span></div>
+          <div class="stat-mini"><b id="statTabs">1</b><span>вкладок</span></div>
+          <div class="stat-mini"><b id="statEngine">DuckDuckGo</b><span>поиск</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draggable Jelly Dynamic Island ("Островок") -->
+    <div class="island-layer">
+      <div class="island" id="island" role="button" aria-label="Островок Axiom Lite">
+        <div class="island-compact" id="islandCompact"></div>
+        <div class="island-expanded-body" id="islandExpanded"></div>
+      </div>
+    </div>
+
+    <!-- Floating Bottom Pill Toolbar -->
+    <div class="bottom-dock-wrap" id="bottomDockWrap">
+      <div class="bottom-dock" id="bottomDock">
+        <button class="dock-btn" id="btnBack" title="Назад" aria-label="Назад">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="dock-btn" id="btnFwd" title="Вперёд" aria-label="Вперёд">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <form class="omnibox-form" id="omniboxForm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="opacity:.6;flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input class="omnibox-input" id="omniboxInput" type="text" autocomplete="off" placeholder="Введите запрос в DuckDuckGo" />
+        </form>
+        <button class="dock-btn" id="btnTabs" title="Вкладки" aria-label="Вкладки">
+          <span class="tab-count-badge" id="tabCountBadge">1</span>
+        </button>
+        <button class="dock-btn" id="btnShield" title="Защита" aria-label="Защита">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/></svg>
+          <span class="shield-dot" id="shieldBadge">0</span>
+        </button>
+        <button class="dock-btn" id="btnMenu" title="Меню" aria-label="Меню">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Shield Popover -->
+    <div class="shield-popover" id="shieldPopover"></div>
+
+    <!-- Overlay Backdrop -->
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+    <!-- Tab Switcher Sheet -->
+    <section class="sheet" id="sheetTabs" aria-label="Вкладки">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Вкладки <span id="sheetTabCount" class="muted"></span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn-ghost" id="btnNewTab">+ Новая</button>
+          <button class="close-mini" data-close-sheet="1">×</button>
+        </div>
+      </div>
+      <div class="sheet-body" id="tabsSheetBody"></div>
+    </section>
+
+    <!-- Menu Sheet -->
+    <section class="sheet" id="sheetMenu" aria-label="Меню">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title" id="menuSheetTitle">Меню Axiom Lite</div>
+        <button class="close-mini" data-close-sheet="1">×</button>
+      </div>
+      <div class="sheet-body" id="menuSheetBody"></div>
+    </section>
+
+    <!-- Gemini Agent Sheet -->
+    <section class="sheet" id="sheetAgent" aria-label="Агент Gemini">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">✦ Агент Gemini</div>
+        <button class="close-mini" data-close-sheet="1">×</button>
+      </div>
+      <div class="sheet-body" id="agentSheetBody"></div>
+    </section>
+
+    <!-- Settings & Themes Sheet -->
+    <section class="sheet" id="sheetSettings" aria-label="Настройки и темы">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title">Настройки и темы</div>
+        <button class="close-mini" data-close-sheet="1">×</button>
+      </div>
+      <div class="sheet-body" id="settingsSheetBody"></div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
